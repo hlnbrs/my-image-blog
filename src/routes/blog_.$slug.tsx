@@ -154,7 +154,7 @@ function ArticlePage() {
                     ) : (
                       <Link
                         key={j}
-                        to="/blog_/$slug"
+                        to="/blog/$slug"
                         params={{ slug: part.slug }}
                         className="text-cerisier underline underline-offset-2 hover:text-charbon"
                       >
@@ -197,7 +197,7 @@ function ArticlePage() {
               {related.map((a) => (
                 <Link
                   key={a.slug}
-                  to="/blog_/$slug"
+                  to="/blog/$slug"
                   params={{ slug: a.slug }}
                   className="group flex flex-col"
                 >

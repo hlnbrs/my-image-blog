@@ -108,7 +108,8 @@ function AcheteursPage() {
             Surface, photos, charges, DPE et copropriété : découvrez les informations que je vérifie avant de retenir un bien.
           </p>
           <Link
-            to="/blog/lire-annonce-immobiliere"
+            to="/blog/$slug"
+            params={{ slug: "lire-annonce-immobiliere" }}
             className="mt-10 inline-flex items-center gap-2 bg-cerisier px-6 py-4 text-[12px] font-medium uppercase tracking-[0.18em] text-ivoire hover:bg-charbon"
           >
             Décrypter une annonce <ArrowRight size={16} />
