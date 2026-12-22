@@ -20,6 +20,7 @@ import { Route as MesBiensRouteImport } from './routes/mes-biens'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as VendeursRouteImport } from './routes/vendeurs'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
+import { Route as OffMarket37080RouteImport } from './routes/off-market.37080'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OffMarket37080Route = OffMarket37080RouteImport.update({
+  id: '/off-market/37080',
+  path: '/off-market/37080',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vendeurs': typeof VendeursRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/off-market/37080': typeof OffMarket37080Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vendeurs': typeof VendeursRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/off-market/37080': typeof OffMarket37080Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vendeurs': typeof VendeursRoute
   '/blog_/$slug': typeof BlogSlugRoute
+  '/off-market/37080': typeof OffMarket37080Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/vendeurs'
     | '/blog/$slug'
+    | '/off-market/37080'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/vendeurs'
     | '/blog/$slug'
+    | '/off-market/37080'
   id:
     | '__root__'
     | '/'
@@ -157,6 +168,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/vendeurs'
     | '/blog_/$slug'
+    | '/off-market/37080'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +183,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VendeursRoute: typeof VendeursRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  OffMarket37080Route: typeof OffMarket37080Route
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/off-market/37080': {
+      id: '/off-market/37080'
+      path: '/off-market/37080'
+      fullPath: '/off-market/37080'
+      preLoaderRoute: typeof OffMarket37080RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VendeursRoute: VendeursRoute,
   BlogSlugRoute: BlogSlugRoute,
+  OffMarket37080Route: OffMarket37080Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

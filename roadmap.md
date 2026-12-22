@@ -1,4 +1,4 @@
 # Travail en attente
 
-- Intégrer fidèlement la présentation off market : en attente de l’export et des images du site ChatGPT, dont le lien affiche une connexion.
-- Définir la visibilité de cette présentation : en attente du choix d’Hélène (lien seul, mot de passe ou accès depuis Mes biens).
+- Vérifier /off-market/37080 sur ordinateur et mobile : fidélité des textes et photographies, galerie, plan, coordonnées.
+- Vérifier l’accès direct sans connexion, l’absence du sitemap et les balises de partage/noindex.
