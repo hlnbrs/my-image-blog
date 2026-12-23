@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import { Layout } from "../components/site/Layout";
 
@@ -54,6 +54,26 @@ function MesBiensPage() {
             Ouvrir la vitrine Axo
             <ExternalLink size={14} />
           </a>
+        </div>
+
+        <div className="mb-10 flex flex-col gap-6 border border-argile bg-creme p-6 md:flex-row md:items-center md:justify-between md:p-8">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.25em] text-cerisier">
+              Biens off market
+            </p>
+            <h2 className="mt-3 font-display text-2xl text-charbon md:text-3xl">
+              Une sélection à découvrir sur mon site
+            </h2>
+            <p className="mt-3 max-w-2xl text-graphite">
+              Retrouvez les caractéristiques essentielles et la fiche détaillée de chaque bien.
+            </p>
+          </div>
+          <Link
+            to="/off-market"
+            className="inline-flex w-fit shrink-0 items-center bg-cerisier px-5 py-3 text-[12px] font-medium uppercase tracking-[0.18em] text-ivoire transition-colors hover:bg-charbon"
+          >
+            Découvrir les biens off market
+          </Link>
         </div>
 
         <div className="hidden overflow-hidden border border-sable bg-white md:block">

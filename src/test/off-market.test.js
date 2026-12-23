@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { createOffMarketResponse } from "../lib/off-market/presentation";
+import { bureaux37080 } from "../lib/off-market/37080";
 
 const presentation = {
   html: '<html><head><meta name="robots" content="noindex,nofollow,noarchive"></head><body><img src="{{image:0}}"></body></html>',
@@ -37,5 +38,11 @@ describe("présentation off market", () => {
 
   test("ne laisse pas de photo manquante dans le document", () => {
     expect(() => createOffMarketResponse({ ...presentation, images: [] }, "https://blog-image-connect.lovable.app")).toThrow("Missing off-market image 0");
+  });
+
+  test("conserve le retour à l’accueil et la mention Vente off market", () => {
+    expect(bureaux37080.html).toContain('<a class="brand" href="/" aria-label="Hélène Barroso, accueil du site">');
+    expect(bureaux37080.html).toContain("Vente off market · Réf. 37080");
+    expect(bureaux37080.html).not.toContain("Dossier privé");
   });
 });

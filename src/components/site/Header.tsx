@@ -7,6 +7,7 @@ const links = [
   { to: "/acheteurs", label: "Acheteurs" },
   { to: "/blog", label: "Blog" },
   { to: "/mes-biens", label: "Mes biens" },
+  { to: "/off-market", label: "Biens off market" },
   { to: "/a-propos", label: "À propos" },
 ] as const;
 
@@ -25,7 +26,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8">
           {links.map((l) => (
             <Link
               key={l.to}
@@ -46,14 +47,14 @@ export function Header() {
 
         <button
           aria-label="Menu"
-          className="md:hidden text-charbon"
+          className="lg:hidden text-charbon"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
       {open && (
-        <div className="border-t border-sable bg-ivoire md:hidden">
+        <div className="border-t border-sable bg-ivoire lg:hidden">
           <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4">
             {links.map((l) => (
               <Link
